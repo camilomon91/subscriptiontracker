@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SubscriptionManager.Pages.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Account"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,48,24,24" Spacing="18">
+            <Label FontAttributes="Bold" FontSize="34" Text="SubZen" />
+            <Label FontSize="16" Opacity="0.75" Text="Track subscriptions without turning it into a spreadsheet." />
+
+            <Border Padding="20" StrokeShape="RoundRectangle 24" BackgroundColor="{AppThemeBinding Light=White, Dark=Black}">
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button
+                            Text="Sign in"
+                            Command="{Binding SwitchToSignInCommand}"
+                            BackgroundColor="{AppThemeBinding Light=Black, Dark=White}"
+                            TextColor="{AppThemeBinding Light=White, Dark=Black}" />
+                        <Button
+                            Grid.Column="1"
+                            Text="Sign up"
+                            Command="{Binding SwitchToSignUpCommand}"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=Black}"
+                            TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    </Grid>
+
+                    <Label FontAttributes="Bold" FontSize="22" Text="{Binding FormTitle}" />
+                    <Entry Placeholder="Email" Text="{Binding Email}" Keyboard="Email" />
+                    <Entry Placeholder="Password" Text="{Binding Password}" IsPassword="True" />
+                    <Picker
+                        IsVisible="{Binding IsSignUpMode}"
+                        Title="Account role"
+                        SelectedIndex="-1"
+                        ItemsSource="{Binding SignUpRoles}"
+                        SelectedItem="{Binding SelectedSignUpRole}" />
+
+                    <Button Text="{Binding SubmitText}" Command="{Binding SubmitCommand}" />
+                    <Button
+                        IsVisible="{Binding IsSignInMode}"
+                        Text="Forgot password"
+                        Command="{Binding ForgotPasswordCommand}"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=Black}"
+                        TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    <Label Text="{Binding StatusMessage}" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SubscriptionManager.Pages.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Dashboard">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label FontAttributes="Bold" FontSize="28" Text="{Binding WelcomeText}" />
+            <Label FontSize="15" Opacity="0.75" Text="{Binding SummaryText}" />
+
+            <Grid ColumnDefinitions="*" ColumnSpacing="12">
+                <Border Padding="16" StrokeShape="RoundRectangle 18" BackgroundColor="{AppThemeBinding Light=Black, Dark=White}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Monthly total" TextColor="{AppThemeBinding Light=White, Dark=Black}" />
+                        <Label FontAttributes="Bold" FontSize="28" Text="{Binding MonthlyTotalText}" TextColor="{AppThemeBinding Light=White, Dark=Black}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border IsVisible="{Binding IsManager}" Padding="16" StrokeShape="RoundRectangle 18" BackgroundColor="{AppThemeBinding Light=White, Dark=Black}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Team monthly total" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                        <Label FontAttributes="Bold" FontSize="28" Text="{Binding TeamTotalText}" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label FontAttributes="Bold" FontSize="20" Text="Reminders" />
+            <CollectionView ItemsSource="{Binding UpcomingCharges}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="14" Margin="0,0,0,10" StrokeShape="RoundRectangle 18">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                <Label FontAttributes="Bold" Text="{Binding Title}" />
+                                <Label Grid.Column="1" Text="{Binding AmountText}" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                <Label Grid.Row="1" Text="{Binding Detail}" Opacity="0.7" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding ReminderDateText}" Opacity="0.7" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label IsVisible="{Binding IsManager}" FontAttributes="Bold" FontSize="20" Text="Spend by owner" />
+            <CollectionView IsVisible="{Binding IsManager}" ItemsSource="{Binding TeamSummaries}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="14" Margin="0,0,0,10" StrokeShape="RoundRectangle 18">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                <Label FontAttributes="Bold" Text="{Binding OwnerName}" />
+                                <Label Grid.Column="1" Text="{Binding MonthlyTotalText}" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                <Label Grid.Row="1" Text="{Binding SubscriptionCount, StringFormat='{}{0} subscriptions'}" Opacity="0.7" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

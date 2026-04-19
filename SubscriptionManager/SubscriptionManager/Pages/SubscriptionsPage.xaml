@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SubscriptionManager.Pages.SubscriptionsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Subscriptions">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label FontAttributes="Bold" FontSize="28" Text="Subscriptions" />
+            <SearchBar Placeholder="Search by name or owner" Text="{Binding SearchText}" />
+            <Picker Title="Filter by category" ItemsSource="{Binding FilterOptions}" SelectedItem="{Binding SelectedFilter}" />
+
+            <CollectionView ItemsSource="{Binding Subscriptions}" SelectionMode="None" HeightRequest="320">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="14" Margin="0,0,0,10" StrokeShape="RoundRectangle 18">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+                                <Label FontAttributes="Bold" Text="{Binding Name}" />
+                                <Label Grid.Column="1" Text="{Binding AmountText}" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                <Label Grid.Row="1" Text="{Binding Category}" Opacity="0.7" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding FrequencyText}" Opacity="0.7" />
+                                <Label Grid.Row="2" Text="{Binding OwnerName}" Opacity="0.7" />
+                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding NextBillingText}" Opacity="0.7" />
+                                <Grid Grid.Row="3" Grid.ColumnSpan="2" ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                                    <Button
+                                        Text="Modify"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ModifySubscriptionCommand}"
+                                        CommandParameter="{Binding .}" />
+                                    <Button
+                                        Grid.Column="1"
+                                        Text="Delete"
+                                        BackgroundColor="{AppThemeBinding Light=Black, Dark=White}"
+                                        TextColor="{AppThemeBinding Light=White, Dark=Black}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteSubscriptionCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Border Padding="18" StrokeShape="RoundRectangle 20" BackgroundColor="{AppThemeBinding Light=White, Dark=Black}">
+                <VerticalStackLayout Spacing="12">
+                    <Label FontAttributes="Bold" FontSize="20" Text="Add or edit subscription" />
+                    <Entry Placeholder="Subscription name" Text="{Binding Name}" />
+                    <Picker Title="Category" SelectedIndex="-1" ItemsSource="{Binding CategoryOptions}" SelectedItem="{Binding SelectedCategory}" />
+                    <Entry Placeholder="Amount" Keyboard="Numeric" Text="{Binding Amount}" />
+                    <Picker Title="Billing frequency (days)" ItemsSource="{Binding FrequencyOptions}" SelectedItem="{Binding BillingFrequencyDays}" />
+                    <DatePicker Date="{Binding NextBillingDate}" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="Business expense" VerticalOptions="Center" />
+                        <Switch IsToggled="{Binding IsBusinessExpense}" />
+                    </HorizontalStackLayout>
+                    <Editor Placeholder="Notes" AutoSize="TextChanges" Text="{Binding Notes}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Text="{Binding SaveButtonText}" Command="{Binding SaveCommand}" />
+                        <Button Grid.Column="1" Text="Clear" Command="{Binding ClearCommand}" BackgroundColor="{AppThemeBinding Light=White, Dark=Black}" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    </Grid>
+                    <Label Text="{Binding StatusMessage}" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

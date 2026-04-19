@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SubscriptionManager.Pages.TeamPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Team">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label FontAttributes="Bold" FontSize="28" Text="Team management" />
+            <Label Opacity="0.75" Text="{Binding ManagerHint}" />
+
+            <Border Padding="18" StrokeShape="RoundRectangle 20" BackgroundColor="{AppThemeBinding Light=White, Dark=Black}">
+                <VerticalStackLayout Spacing="12">
+                    <Label FontAttributes="Bold" FontSize="20" Text="Managed owners" />
+                    <Entry Placeholder="Owner email" Text="{Binding MemberEmail}" Keyboard="Email" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Text="{Binding SaveMemberButtonText}" Command="{Binding SaveMemberCommand}" />
+                        <Button Grid.Column="1" Text="Clear" Command="{Binding ClearMemberFormCommand}" BackgroundColor="{AppThemeBinding Light=White, Dark=Black}" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <CollectionView ItemsSource="{Binding TeamMembers}" SelectionMode="None" HeightRequest="220">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="14" Margin="0,0,0,10" StrokeShape="RoundRectangle 18">
+                            <VerticalStackLayout Spacing="8">
+                                <Label FontAttributes="Bold" Text="{Binding Name}" />
+                                <Label Text="{Binding Email}" Opacity="0.7" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <Button
+                                        Text="Modify"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ModifyMemberCommand}"
+                                        CommandParameter="{Binding .}" />
+                                    <Button
+                                        Grid.Column="1"
+                                        Text="Delete"
+                                        BackgroundColor="{AppThemeBinding Light=Black, Dark=White}"
+                                        TextColor="{AppThemeBinding Light=White, Dark=Black}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteMemberCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label FontAttributes="Bold" FontSize="20" Text="Team spend overview" />
+            <CollectionView ItemsSource="{Binding TeamSpending}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="14" Margin="0,0,0,10" StrokeShape="RoundRectangle 18">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                <Label FontAttributes="Bold" Text="{Binding OwnerName}" />
+                                <Label Grid.Column="1" Text="{Binding MonthlyTotalText}" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                <Label Grid.Row="1" Text="{Binding SubscriptionCount, StringFormat='{}{0} subscriptions'}" Opacity="0.7" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label FontAttributes="Bold" FontSize="20" Text="Owner subscriptions overview" />
+            <CollectionView ItemsSource="{Binding ManagedSubscriptions}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="14" Margin="0,0,0,10" StrokeShape="RoundRectangle 18">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                                <Label FontAttributes="Bold" Text="{Binding Name}" />
+                                <Label Grid.Column="1" Text="{Binding AmountText}" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                <Label Grid.Row="1" Text="{Binding OwnerName}" Opacity="0.7" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Category}" Opacity="0.7" />
+                                <Label Grid.Row="2" Text="{Binding NextBillingText}" Opacity="0.7" />
+                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding OwnerEmail}" Opacity="0.7" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label Text="{Binding StatusMessage}" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

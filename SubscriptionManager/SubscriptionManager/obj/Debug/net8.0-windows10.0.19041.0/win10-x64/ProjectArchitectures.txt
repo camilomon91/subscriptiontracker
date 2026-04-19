@@ -1,0 +1,1 @@
+C:\Users\campu\OneDrive\Documents\MultiPlatformProject\SubscriptionManager\SubscriptionManager\SubscriptionManager.csproj;x64

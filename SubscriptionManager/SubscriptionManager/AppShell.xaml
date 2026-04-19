@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SubscriptionManager.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:SubscriptionManager.Pages"
+    Shell.FlyoutBehavior="Disabled"
+    Title="SubZen">
+
+    <TabBar>
+        <ShellContent
+            Title="Dashboard"
+            ContentTemplate="{DataTemplate pages:DashboardPage}"
+            Route="dashboard" />
+        <ShellContent
+            Title="Subscriptions"
+            ContentTemplate="{DataTemplate pages:SubscriptionsPage}"
+            Route="subscriptions" />
+        <ShellContent
+            Title="Calendar"
+            ContentTemplate="{DataTemplate pages:CalendarPage}"
+            Route="calendar" />
+        <ShellContent
+            x:Name="TeamTab"
+            Title="Team"
+            ContentTemplate="{DataTemplate pages:TeamPage}"
+            Route="team" />
+        <ShellContent
+            Title="Settings"
+            ContentTemplate="{DataTemplate pages:SettingsPage}"
+            Route="settings" />
+    </TabBar>
+</Shell>
